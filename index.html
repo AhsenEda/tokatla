@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokatla</title>
+
+    <style>
+        body {
+            background: #fce4ec;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 50px;
+        }
+
+        h2 {
+            font-size: 25px;
+        }
+
+        .people {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .person {
+            width: 300px;
+        }
+
+        .container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .container img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px #0003;
+        }
+
+        .emoji {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            font-size: 80px;
+            transform: translate(-50%, -50%) rotate(-40deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .shake {
+            animation: shake 0.4s;
+        }
+
+        .showEmoji {
+            animation: pop 0.4s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(-12deg); }
+            40% { transform: rotate(12deg); }
+            60% { transform: rotate(-10deg); }
+            80% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes pop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2) rotate(-40deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.4) rotate(-40deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1) rotate(-40deg);
+            }
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 20px;
+            width: 100%;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            background: #e91e63;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #c2185b;
+            transform: scale(1.05);
+        }
+
+        .counter {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .people {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>TOKATLA 😭</h1>
+    <h2>bu iki maldan hıncını çıkarmak için yapılmış bir website</h2>
+
+    <div class="people">
+
+        <!-- LILA -->
+        <div class="person">
+
+            <div class="container">
+                <img id="lila" src="lila.jpg" alt="Lila">
+                <div id="emoji-lila" class="emoji">🖐️</div>
+            </div>
+
+            <button onclick="tokat('lila')">
+                LİLAYI TOKATLA 👋
+            </button>
+
+            <p id="counter-lila" class="counter">
+                Tokat sayısı: 0
+            </p>
+
+        </div>
+
+        <!-- ORTA FOTOĞRAF -->
+        <div class="person">
+
+            <div class="container">
+                <img id="photo" src="photo.jpg" alt="Fotoğraf">
+                <div id="emoji-photo" class="emoji">🖐️</div>
+            </div>
+
+            <button onclick="tokat('photo')">
+                TOKAT 👋
+            </button>
+
+            <p id="counter-photo" class="counter">
+                Tokat sayısı: 0
+            </p>
+
+        </div>
+
+        <!-- DEMIR -->
+        <div class="person">
+
+            <div class="container">
+                <img id="demir" src="demir.jpg" alt="Demir">
+                <div id="emoji-demir" class="emoji">🖐️</div>
+            </div>
+
+            <button onclick="tokat('demir')">
+                DEMİRİ TOKATLA 👋
+            </button>
+
+            <p id="counter-demir" class="counter">
+                Tokat sayısı: 0
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+        let counts = {
+            lila: 0,
+            photo: 0,
+            demir: 0
+        };
+
+        function tokat(id) {
+
+            const photo = document.getElementById(id);
+            const emoji = document.getElementById("emoji-" + id);
+
+            photo.classList.remove("shake");
+            emoji.classList.remove("showEmoji");
+
+            // Animasyonu yeniden başlat
+            void photo.offsetWidth;
+
+            photo.classList.add("shake");
+            emoji.classList.add("showEmoji");
+
+            counts[id]++;
+
+            document.getElementById("counter-" + id).innerText =
+                "Tokat sayısı: " + counts[id];
+        }
+    </script>
+
+</body>
+</html>
