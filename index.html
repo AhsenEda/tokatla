@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -25,7 +24,7 @@
 
         .people {
             display: grid;
-            grid-template-columns: 300px 300px 300px;
+            grid-template-columns: repeat(3, 300px);
             justify-content: center;
             align-items: start;
             gap: 30px;
@@ -34,20 +33,24 @@
 
         .person {
             width: 300px;
+            margin: 0 auto;
         }
 
         .container {
             position: relative;
             display: inline-block;
             width: 100%;
+            height: 350px; /* Fotoğraf yüklenmese bile düzenin bozulmaması için sabit yükseklik */
         }
 
         .container img {
             width: 100%;
-            height: 350px;
+            height: 100%;
             object-fit: cover;
+            object-position: center; /* Fotoğrafı kutunun tam ortasına hizalar */
             border-radius: 25px;
             box-shadow: 0 5px 15px #0003;
+            display: block;
         }
 
         .emoji {
@@ -116,10 +119,10 @@
             margin-top: 20px;
         }
 
-        @media (max-width: 700px) {
+        /* Küçük ekranlarda alt alta düzgün dizilmesi için düzeltildi */
+        @media (max-width: 980px) {
             .people {
-                flex-direction: column;
-                align-items: center;
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -134,56 +137,32 @@
 
         <!-- LILA -->
         <div class="person">
-
             <div class="container">
-                <img id="lila" src="lila.jpg" alt="Lila">
+                <img id="lila" src="/lila.jpg" alt="Lila">
                 <div id="emoji-lila" class="emoji">🖐️</div>
             </div>
-
-            <button onclick="tokat('lila')">
-                LİLAYI TOKATLA 👋
-            </button>
-
-            <p id="counter-lila" class="counter">
-                Tokat sayısı: 0
-            </p>
-
+            <button onclick="tokat('lila')">LİLAYI TOKATLA 👋</button>
+            <p id="counter-lila" class="counter">Tokat sayısı: 0</p>
         </div>
 
         <!-- ORTA FOTOĞRAF -->
         <div class="person">
-
             <div class="container">
                 <img id="photo" src="/photo.jpg" alt="Fotoğraf">
                 <div id="emoji-photo" class="emoji">🖐️</div>
             </div>
-
-            <button onclick="tokat('photo')">
-                TOKAT 👋
-            </button>
-
-            <p id="counter-photo" class="counter">
-                Tokat sayısı: 0
-            </p>
-
+            <button onclick="tokat('photo')">TOKAT 👋</button>
+            <p id="counter-photo" class="counter">Tokat sayısı: 0</p>
         </div>
 
         <!-- DEMIR -->
         <div class="person">
-
             <div class="container">
-                <img id="demir" src="demir.jpg" alt="Demir">
+                <img id="demir" src="/demir.jpg" alt="Demir">
                 <div id="emoji-demir" class="emoji">🖐️</div>
             </div>
-
-            <button onclick="tokat('demir')">
-                DEMİRİ TOKATLA 👋
-            </button>
-
-            <p id="counter-demir" class="counter">
-                Tokat sayısı: 0
-            </p>
-
+            <button onclick="tokat('demir')">DEMİRİ TOKATLA 👋</button>
+            <p id="counter-demir" class="counter">Tokat sayısı: 0</p>
         </div>
 
     </div>
@@ -196,14 +175,12 @@
         };
 
         function tokat(id) {
-
             const photo = document.getElementById(id);
             const emoji = document.getElementById("emoji-" + id);
 
             photo.classList.remove("shake");
             emoji.classList.remove("showEmoji");
 
-            // Animasyonu yeniden başlat
             void photo.offsetWidth;
 
             photo.classList.add("shake");
